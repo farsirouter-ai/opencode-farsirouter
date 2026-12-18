@@ -46,7 +46,7 @@ million tokens. Reasoning levels are variants, for example `farsirouter/openai-g
 levels the model accepts are listed. The list refreshes every hour and with `/farsirouter-models`; the last list is
 kept, so OpenCode has the models offline.
 
-## Without the plugin (OpenCode 2.6+)
+## Manual setup (OpenCode 2.6+)
 
 OpenCode 2.6 and newer can read the model list itself. Add this provider to `~/.config/opencode/opencode.json`, then
 run `/connect`, choose FarsiRouter and paste your key. The list refreshes every 10 minutes.
