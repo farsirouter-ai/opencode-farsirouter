@@ -1,7 +1,7 @@
 # FarsiRouter for OpenCode: installer for Windows (MIT License)
 # Source: https://github.com/farsirouter-ai/opencode-farsirouter
 #
-#   irm https://farsirouter.ir/opencode.ps1 | iex
+#   irm https://raw.githubusercontent.com/farsirouter-ai/opencode-farsirouter/main/install.ps1 | iex
 #
 # Puts one file, farsirouter.js, in OpenCode's global plugins folder
 # (%USERPROFILE%\.config\opencode\plugins). The plugin adds FarsiRouter as a
@@ -15,7 +15,7 @@
 #
 # Options (environment variables):
 #   FARSIROUTER_API_KEY   use this key instead of asking (sk-fr-...)
-#   FARSIROUTER_SITE      download address  (default https://farsirouter.ir)
+#   FARSIROUTER_PLUGIN_URL  where to download the plugin (default: this repository)
 #   XDG_CONFIG_HOME       config folder     (default %USERPROFILE%\.config)
 #
 # Remove: delete %USERPROFILE%\.config\opencode\plugins\farsirouter.js
@@ -24,7 +24,8 @@
   $ErrorActionPreference = "Stop"
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-  $site = if ($env:FARSIROUTER_SITE) { $env:FARSIROUTER_SITE.TrimEnd("/") } else { "https://farsirouter.ir" }
+  $site = "https://farsirouter.ir"
+  $pluginUrl = if ($env:FARSIROUTER_PLUGIN_URL) { $env:FARSIROUTER_PLUGIN_URL } else { "https://raw.githubusercontent.com/farsirouter-ai/opencode-farsirouter/main/farsirouter.js" }
   $api = if ($env:FARSIROUTER_API_BASE) { $env:FARSIROUTER_API_BASE } else { "https://api.farsirouter.ir/v1" }
   $configHome = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME ".config" }
   $dir = Join-Path (Join-Path $configHome "opencode") "plugins"
@@ -33,10 +34,10 @@
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
   $tmp = Join-Path $dir ".farsirouter.js.download"
   try {
-    Invoke-WebRequest -UseBasicParsing -Uri "$site/opencode/farsirouter.js" -OutFile $tmp -TimeoutSec 60
+    Invoke-WebRequest -UseBasicParsing -Uri $pluginUrl -OutFile $tmp -TimeoutSec 60
   } catch {
     Remove-Item -Force -ErrorAction SilentlyContinue $tmp
-    Write-Host "error: could not download $site/opencode/farsirouter.js" -ForegroundColor Red
+    Write-Host "error: could not download $pluginUrl" -ForegroundColor Red
     return
   }
   if (-not (Select-String -Path $tmp -SimpleMatch 'id: "farsirouter"' -Quiet)) {

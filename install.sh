@@ -2,7 +2,7 @@
 # FarsiRouter for OpenCode: installer for macOS and Linux (MIT License)
 # Source: https://github.com/farsirouter-ai/opencode-farsirouter
 #
-#   curl -fsSL https://farsirouter.ir/opencode.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/farsirouter-ai/opencode-farsirouter/main/install.sh | sh
 #
 # Puts one file, farsirouter.js, in OpenCode's global plugins folder
 # (~/.config/opencode/plugins). The plugin adds FarsiRouter as a provider and
@@ -15,15 +15,15 @@
 #
 # Options (environment variables):
 #   FARSIROUTER_API_KEY   use this key instead of asking (sk-fr-...)
-#   FARSIROUTER_SITE      download address  (default https://farsirouter.ir)
+#   FARSIROUTER_PLUGIN_URL  where to download the plugin (default: this repository)
 #   XDG_CONFIG_HOME       config folder     (default ~/.config)
 #
 # Remove: delete ~/.config/opencode/plugins/farsirouter.js
 
 set -eu
 
-SITE="${FARSIROUTER_SITE:-https://farsirouter.ir}"
-SITE="${SITE%/}"
+SITE="https://farsirouter.ir"
+PLUGIN_URL="${FARSIROUTER_PLUGIN_URL:-https://raw.githubusercontent.com/farsirouter-ai/opencode-farsirouter/main/farsirouter.js}"
 API="${FARSIROUTER_API_BASE:-https://api.farsirouter.ir/v1}"
 DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/plugins"
 
@@ -47,7 +47,7 @@ say "Installing FarsiRouter for OpenCode..."
 mkdir -p "$DIR"
 tmp="$DIR/.farsirouter.js.download"
 trap 'rm -f "$tmp"' EXIT
-fetch "$SITE/opencode/farsirouter.js" "$tmp" || die "could not download $SITE/opencode/farsirouter.js"
+fetch "$PLUGIN_URL" "$tmp" || die "could not download $PLUGIN_URL"
 grep -q 'id: "farsirouter"' "$tmp" || die "the downloaded file is not the FarsiRouter plugin"
 mv "$tmp" "$DIR/farsirouter.js"
 say "Plugin saved: $DIR/farsirouter.js"

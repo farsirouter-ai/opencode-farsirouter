@@ -6,21 +6,25 @@ FarsiRouter is an AI API gateway for Persian-speaking users, paid in Toman. The 
 
 Needs OpenCode 2 or newer, the app or the CLI. FarsiRouter maintains this plugin; it is not affiliated with OpenCode.
 
+- Website: [farsirouter.ir](https://farsirouter.ir)
+- Guide in Persian: [farsirouter.ir/docs/integrations/opencode](https://farsirouter.ir/docs/integrations/opencode)
+- API keys: [farsirouter.ir/keys](https://farsirouter.ir/keys)
+
 ## Install
 
 macOS and Linux:
 
 ```sh
-curl -fsSL https://farsirouter.ir/opencode.sh | sh
+curl -fsSL https://raw.githubusercontent.com/farsirouter-ai/opencode-farsirouter/main/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://farsirouter.ir/opencode.ps1 | iex
+irm https://raw.githubusercontent.com/farsirouter-ai/opencode-farsirouter/main/install.ps1 | iex
 ```
 
-farsirouter.ir serves the files in this repository. The installer puts `farsirouter.js` into OpenCode's global
+The installer downloads `farsirouter.js` into OpenCode's global
 plugins folder, `~/.config/opencode/plugins` (`%USERPROFILE%\.config\opencode\plugins` on Windows), and asks for
 your API key. Create a key at [farsirouter.ir/keys](https://farsirouter.ir/keys). Then open OpenCode (restart it if
 it is running), run `/models` and pick a FarsiRouter model.
@@ -41,6 +45,26 @@ Text models with tool calling, with their context and output limits, prices and 
 million tokens. Reasoning levels are variants, for example `farsirouter/openai-gpt-oss-120b#high`, and only the
 levels the model accepts are listed. The list refreshes every hour and with `/farsirouter-models`; the last list is
 kept, so OpenCode has the models offline.
+
+## Without the plugin (OpenCode 2.6+)
+
+OpenCode 2.6 and newer can read the model list itself. Add this provider to `~/.config/opencode/opencode.json`, then
+run `/connect`, choose FarsiRouter and paste your key. The list refreshes every 10 minutes.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "farsirouter": {
+      "name": "FarsiRouter",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "env": ["FARSIROUTER_API_KEY"],
+      "settings": { "baseURL": "https://api.farsirouter.ir/v1" },
+      "discovery": { "format": "openrouter", "path": "/v1/cli/opencode" }
+    }
+  }
+}
+```
 
 ## Remove
 
